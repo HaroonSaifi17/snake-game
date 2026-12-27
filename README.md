@@ -1,30 +1,18 @@
-# Snake Game
+# Terminal Snake
 
-This is a simple snake game made in Rust using the crossterm library. I built this game to learn more about Rust and game development.
+![Rust](https://img.shields.io/badge/Rust-17425B?style=flat) ![Crossterm](https://img.shields.io/badge/Crossterm-16685F?style=flat)
 
-## Installation
+An original terminal game with a score counter and keyboard controls.
 
-To install the game, you need to have Rust installed on your machine. You can install Rust by following the instructions on the [official website](https://www.rust-lang.org/tools/install).
+![Terminal Snake preview](Screenshot.jpg)
 
-After installing Rust, you can clone this repository and run the following command in the root directory of the project:
+## Getting started
 
-```bash 
-cargo build && sudo ./target/debug/snake-game
+```sh
+cargo test --locked
+cargo run --locked
 ```
 
-## Controls 
+Use a terminal with at least 32 columns and 7 rows. Move with the arrow keys or `h`, `j`, `k`, `l`. Press Escape or Ctrl+C to quit. Resizing ends the session.
 
-- Use the arrow keys to move the snake.
-- Press `Esc` to quit the game.
-
-## Screenshot 
-
-![screenshot](Screenshot.jpg)
-
-## License 
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contributing 
-
-Contributions are welcome! Feel free to open an issue or submit a pull request if you have any improvements to suggest.
+[License](LICENSE)

@@ -4,16 +4,17 @@ use crossterm::{
     terminal::{self, ClearType},
     QueueableCommand,
 };
-use std::io:: Write;
+use std::io::Write;
 
 pub fn initialize_terminal<W: Write>(stdout: &mut W) {
     terminal::enable_raw_mode().unwrap();
     execute!(stdout, cursor::Hide).unwrap();
 }
 
-pub fn reset_terminal<W: Write>(stdout: &mut W, width: u16, height: u16) {
+pub fn reset_terminal<W: Write>(stdout: &mut W, _width: u16, height: u16) {
     terminal::disable_raw_mode().unwrap();
-    stdout.queue(cursor::MoveTo(width, height + 2)).unwrap();
+    stdout.queue(crossterm::style::ResetColor).unwrap();
+    stdout.queue(cursor::MoveTo(0, height + 2)).unwrap();
     stdout.queue(cursor::Show).unwrap();
     stdout.flush().unwrap();
 }
@@ -41,12 +42,9 @@ pub fn display_game_over<W: Write>(stdout: &mut W, width: u16, height: u16) {
 
 pub fn get_terminal_size() -> (u16, u16) {
     let (width, height) = terminal::size().unwrap();
-    if width % 2 != 0 {
-        (width - 1, height - 3)
-    } else {
-        (width, height - 3)
-    }
+    (width - width % 2, height.saturating_sub(3))
 }
+
 pub fn display_score<W: Write>(stdout: &mut W, score: u16, _width: u16, _height: u16) {
     for i in _height.._height + 3 {
         stdout.queue(cursor::MoveTo(0, i)).unwrap();
