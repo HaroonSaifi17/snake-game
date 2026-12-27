@@ -10,6 +10,11 @@ fn main() {
 
     let (width, height) = terminal_utils::get_terminal_size();
 
+    if width < 32 || height < 4 {
+        eprintln!("Enlarge the terminal to at least 32 columns and 7 rows.");
+        return;
+    }
+
     let mut stdout = io::stdout();
     terminal_utils::initialize_terminal(&mut stdout);
 
@@ -18,7 +23,7 @@ fn main() {
 
     terminal_utils::clear_screen(&mut stdout);
 
-    loop {
+    while terminal_utils::get_terminal_size() == (width, height) {
         input::handle_input(&mut snake);
         snake.move_forward(width, height);
 

@@ -109,20 +109,34 @@ impl Snake {
 
     pub fn grow(&mut self) {
         let last = *self.body.last().unwrap();
-        let second_last = self.body[self.body.len() - 2];
+        // The last cell is erased on draw. Duplicate it for one tick so the
+        // next move keeps the old tail, even when growth happens at an edge.
+        self.body.push(last);
+    }
+}
 
-        if last.0 == second_last.0 {
-            if last.1 > second_last.1 {
-                self.body.push((last.0, last.1 + 1));
-            } else {
-                self.body.push((last.0, last.1 - 1));
-            }
-        } else {
-            if last.0 > second_last.0 {
-                self.body.push((last.0 + 2, last.1));
-            } else {
-                self.body.push((last.0 - 2, last.1));
-            }
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn growth_at_a_corner_keeps_the_tail_in_bounds() {
+        let mut snake = Snake {
+            body: vec![(4, 0), (2, 0), (0, 0)],
+            direction: Direction::Right,
+        };
+        snake.grow();
+        snake.move_forward(32, 8);
+        assert_eq!(snake.body, vec![(6, 0), (4, 0), (2, 0), (0, 0)]);
+        assert!(!snake.has_collided(32, 8));
+    }
+
+    #[test]
+    fn walking_into_a_wall_ends_the_game() {
+        let mut snake = Snake::new(32, 8);
+        for _ in 0..9 {
+            snake.move_forward(32, 8);
         }
+        assert!(snake.has_collided(32, 8));
     }
 }
